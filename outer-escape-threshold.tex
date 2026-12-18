@@ -1,0 +1,1661 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{tint}{RGB}{221,234,242}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdfauthor={Daniel Duncan},pdftitle={Escape and coexistence in outer length billiards}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\DeclareMathOperator{\arctanh}{artanh}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\dist}{dist}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\textcolor{accent}{Escape and coexistence in outer length billiards}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\
+\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{17 December 2026\\[4pt]\small\doi{10.5281/zenodo.25363344}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How thin must a rectangle be before escape in the outer length
+billiard has area zero? The critical ratio of the shorter side
+to the longer is $q_*=0.34856745835938\ldots$. Below it the
+escaping set has area zero. Above it both escaping and bounded
+orbits fill open sets of infinite area. As the ratio decreases
+to $q_*$, the lower limiting fractions on a section at infinity
+exceed $14\%$ and $56\%$, respectively. Two of the simplest
+islands have areas tending to zero. I count the longer
+orbits by reduced fractions. On the thin side I keep track of
+cuts that disappear on passing from a cylinder to a torus.
+The same argument gives null escape for two ranges of
+isosceles triangles with commensurable step counts.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Outer length billiards, invariant curves, piecewise rotations, recurrence.
+
+\section{Introduction}
+
+Follow an escaping island as the table gets thinner. Its area
+goes to zero at just the parameter where the return ceases to
+be elliptic. This looks like a good way to measure the onset
+of escape. It misses almost all the escaping orbits that I can
+account for near the transition.
+
+Take $[-1,1]\times[-q,q]$, $0<q\le1$. Put $c=\sqrt{1+q^2}$ and
+\begin{equation}\label{k}
+ k(q)=\int_0^{\pi/2}\frac{\dd t}{2(\cos t+q\sin t)}
+       =\frac1{2c}\log\frac{(c+1)(c+q)}q .
+\end{equation}
+This decreases from infinity to $\log(1+\sqrt2)/\sqrt2$.
+The unique root of $k(q_*)=1$ lies between $0.34856745835938$
+and $0.34856745835939$. Escape means convergence to infinity
+in forward time. I call an orbit bounded if its forward
+trajectory is bounded. Let $E(q)$ and $A(q)$ be the lower
+fractions of escaping and bounded orbits, respectively, on the
+corner section of Section~\ref{two}.
+
+\begin{theorem}\label{jump}
+For $0<q<q_*$ the escaping set has planar area zero and $E(q)=0$.
+For $q_*<q\le1$ the escaping and bounded sets both contain
+open subsets of infinite planar area and $E(q),A(q)>0$.
+With $\mathcal L=3\log2-\pi^2/8$,
+\[
+ \liminf_{q\downarrow q_*}E(q)\ge \mathcal L/6,\qquad
+ \liminf_{q\downarrow q_*}A(q)\ge 2\mathcal L/3.
+\]
+At the square, $E(1)>0.01575657804994$ and $A(1)>0.8364893$.
+\end{theorem}
+
+The theorem leaves $q=q_*$ open. An unbounded orbit can keep
+returning to a bounded set. Such an orbit counts towards
+neither fraction.
+
+There are two limits in the statement. Fix the shape and look
+farther and farther out on the section. This gives a number for
+each of the two kinds of orbit. Now vary the shape. The distinction
+matters here. The orbits which give the lower bounds can have
+arbitrarily long periods as $q$ approaches $q_*$. The height
+at which a particular period becomes useful can depend on the
+period.
+
+Edwards-Costa asked whether a polygon could have an unbounded
+orbit and conjectured an escaping ball for the square
+\cite[Question 5.2 and Conjecture 5.4]{ec}. Three changes of
+corner suffice for the square \cite[\S6]{escape}. Here the two
+side lengths alternate. The product of the two corresponding
+matrices determines which argument to use.
+
+In the elliptic case the level gained in one period distinguishes
+two kinds of island. A positive gain allows the errors to be summed
+along a translating orbit. At zero gain one needs the cubic term
+of the return, which supplies a twist of fixed sign. In the
+hyperbolic case a point may come back to the same position
+on the torus one level higher than it started. To find out
+whether it actually comes back, I work on the cylinder.
+
+There is a second application. Take the triangle with vertices
+$(-1,0),(1,0),(0,h)$ and set
+\[
+ L=\sqrt{1+h^2},\qquad \alpha=\arctanh(1/L),\qquad k_l=\log(1+L)/L .
+\]
+The ratio $\alpha/k_l$ decreases from infinity to zero because
+$L\arctanh(1/L)$ decreases to 1 and $\log(1+L)$ increases to
+infinity. Each positive rational therefore specifies one height.
+
+\begin{theorem}\label{tri}
+If $\alpha/k_l$ is rational, the escaping set has planar area
+zero for $h_c<h<h_1$ and for $h>h_2$, where
+\[
+ h_c=0.01171490436503\ldots,\quad h_1=0.45217674691976\ldots,
+ \quad h_2=e\sqrt{e^2-2}.
+\]
+\end{theorem}
+
+The heights $h_1,h_2$ are parabolic. The smaller cutoff $h_c$
+comes from a test on directions. Section~\ref{heights} gives
+the defining equations. Section~\ref{flat} gives a further test
+below $h_c$.
+
+\section{From one support to the next}\label{two}
+
+Orient the supports through an exterior point $x$ from $P$
+to $x$ and from $x$ to $Q$, with the table on the left.
+The circle tangent to the second at $Q$ and to the first,
+outside the table, has another common outer tangent with the
+table. Its intersection with $xQ$ is $Tx$.
+
+I recall the section construction of \cite[\S\S2--4]{escape}
+and give the coefficients needed here. Write
+$2a=|x-P|+|x-Q|$, $c=|P-Q|/2$ and $t=\arctanh(c/a)$.
+Let $E_0$ denote eccentric anomaly from the axis $QP$.
+As long as the contacts alternate, $2a$ is constant by equality
+of tangent lengths. The step follows the focal chord through
+$Q$ until the line from its proposed endpoint to $P$ ceases
+to support the table. For a centrally symmetric table centred
+at the origin use $-T$ to identify opposite points.
+
+During a run the logarithm of the absolute eccentric half-angle tangent,
+measured from the axis $QP$, decreases by $4t$ in two steps
+or $2t$ in a folded step. Indeed the two focal half-angle
+tangents differ from the eccentric one by factors $e^{\pm t}$,
+and opposite rays have half-angle tangents with product $-1$.
+For a pair of opposite supporting vertices let
+\[
+ k_j=\int\frac{|\dd\theta|}{(P-Q)\cdot n(\theta)}
+\]
+over their common arc of normals, with $n(\theta)$ directed
+towards $P$. Differentiating the log half-angle gives a ray
+separation of $2ck_j$. In the folded case the opposite foci
+cost one step and the image test another. For a triangle the
+test costs half a two-step unit. The respective run widths are
+$ck_j/t-2$ and $ck_j/(2t)-1/2$. Think of the entry wall as time
+zero and the exit test as time $w$, the appropriate width. An
+orbit entering at phase $\ph$ is tested at times $\ph+m$ for
+integer $m$. The first test beyond the wall has excess
+$\{\ph-w\}$, where braces denote fractional part. An integer
+difference puts a test on the wall itself. Such points form
+the cuts of the return.
+
+Mark the entry just after a change of contact, or just after
+the second change at a pair of parallel sides. In the folded
+case write $\psi=\{\ph-ck_j/t\}$. For the rectangle
+$k_j=k(q)$ by reflection. Put $I=ck/t$. Take the run which
+next crosses a side of length $2q$. In each strip
+$0<\ph<1$, $n<I<n+1$ measure area
+in $(\ph,I)$. For each fixed $q$, take the liminf of the
+respective areas as the integer $n$ tends to infinity. These
+are $E(q)$ and $A(q)$. Only then do we let $q$ approach $q_*$.
+
+Subtracting two steps from the width has no effect on the
+fractional part. It does shorten the run by two steps. This is the advantage of recording the excess
+at the last test. The number of steps to be taken on an ellipse
+may be very large, while the data to be passed to the next one
+lie in a fixed interval.
+
+\begin{lemma}\label{jet}
+For a centrally symmetric cyclic table, across opposite sides
+of length $s$, the next
+coordinates satisfy, with $x=\psi-1/2$,
+\begin{align*}
+ a'-a&=sx-\frac{s^2 x}{4a}
+ +\frac{s}{a^2}\left\{\frac{s^2(1-\psi)^2}{16}
+       +\frac{c^2}3\psi(\psi-1)(2\psi-1)\right\}+O(a^{-3}),\\
+ \ph'&=\psi+\frac{s^2}{8a^2}\psi(1-\psi)+O(a^{-3}).
+\end{align*}
+The map preserves $\dd\ph\wedge\dd J$ for
+$J=(a+(a^2-c^2)t/c)/2$. The estimates hold with all fixed
+derivatives inside the branches.
+\end{lemma}
+\begin{proof}
+For the calculation it helps to separate the two replacements.
+For a single change of a vertex across a side of length $s$,
+write $c_0,c_1$ for the old and new half focal distances and
+$\Delta=c_1^2-c_0^2$. In two-step units the formulas of
+\cite[\S4]{escape} give
+\begin{align*}
+ a'-a&=s(p-1/2)+2\Delta p(1-p)/a\\
+ &\quad+s(c_1^2+c_0^2/3)p(p-1)(2p-1)/a^2+O(a^{-3}),\\
+ \ph'&=p+g(p)/a^2+O(a^{-3}),\qquad
+ g(p)=\tfrac23\Delta p(1-p)(p-1/2).
+\end{align*}
+Here $p$ is the excess at the changing step. The same formulas
+apply at a triangle. For the area, differentiate $2a$ in the
+two support angles to obtain the negative reverse and positive
+forward circle radii. Thus the circle radius and outgoing angle
+give invariant area. For the smooth case see
+\cite[Lemma 2.1]{aet} and \cite[Lemma 2.2 and Corollary 2.3]{bt}.
+At fixed angle the radius derivative in $a$ is $4a/d_P$,
+where $d_P$ is the distance of $P$ to $xQ$. In log half-angle
+the angular derivative has modulus $d_P/(2c_0)$. Multiplication
+by the time unit gives $4at/c=4J_a$ on the folded section,
+and twice this in two-step units. The entry reference depends
+on $a$ alone. Its differential drops out of the area form when
+wedged with $\dd a$.
+
+At parallel sides the intermediate pair has the same ray at
+entry and exit. Pulling the image test back one step gives
+width $-1/2$ in two-step units. The first excess $p=\psi/2$
+lies in $(0,1/2)$. The single change fixes the three phase
+values $0,1/2,1$ by continuation and is increasing for
+large $a$, by the same focal ray calculation. Thus
+adding $1/2$ gives a second excess in $(1/2,1)$, even close
+to a cut. The second change follows at once with excess
+$p+1/2+g(p)/a^2+O(a^{-3})$.
+Use squared half distances $c^2,c^2-s^2/4,c^2$ in order.
+For example the two terms $2\Delta p(1-p)$ at order $1/a$
+give
+\[
+ \frac{s^2}{2}\{(p+1/2)(1/2-p)-p(1-p)\}
+       =-\frac{s^2}{4}(\psi-1/2).
+\]
+The quadratic terms have cancelled. At the next order there are
+two adjustments to a simple sum. The second reciprocal is
+$a^{-1}-s(p-1/2)a^{-2}+O(a^{-3})$, and the displacement of
+the second phase adds $sg(p)/a^2$ to the jump. Substitution,
+followed by doubling the outgoing phase and subtracting one,
+gives the stated formulas. The cubic terms survive.
+\end{proof}
+
+For a centrally symmetric polygon the distance to a vertex can
+change from one opposite pair to the next. To specify the
+correction, write $c$ for the old distance from the centre to
+a vertex, $d$ for the change in its square and $p=\psi$ for
+the folded excess. Use $t=\arctanh(c/a)$ in the old frame.
+Relative to Lemma~\ref{jet} the extra terms in $a'-a$ are
+\[
+ \frac{d(1/2+p-p^2)}{2a}
+ +\frac{sd(p-1)(4p^2+p-1)}{8a^2}.
+\]
+The full phase through the next order is
+\begin{align*}
+ \ph'={}&p+\frac{p(1-p)}{a^2}
+ \left(\frac{s^2}{8}+\frac{d(p-1/2)}6\right)\\
+ &+\frac{s}{a^3}\left\{\frac{s^2p(p-1)^2}{8}
+ +\frac{c^2p(p-1)(p^2-p+1)}3
+ +\frac{dp(4p^3-5p^2+2p-1)}{12}\right\}+O(a^{-4}).
+\end{align*}
+Indeed the intermediate vertex pair has squared half distance
+$c^2+(2d-s^2)/4$ by the parallelogram law. Use changes
+$(2d-s^2)/4$ and $(2d+s^2)/4$ in that order, retaining
+$s c_1^2p_0(p_0-1)(2p_0-1)^2/3$ as the coefficient of
+$a^{-3}$ in each single phase at excess $p_0$
+\cite[\S4]{escape}. In the second change expand the reciprocal
+square of the updated level in powers of $1/a$. The coefficient
+of $p^2/a$ in the combined radial jump is $-d/2$. Thus even a
+small difference of squared radii changes the degree of the
+first correction. The affine calculation below uses $d=0$.
+
+On the rectangle write
+\[
+ S_D(\ph,I)=(\psi,I+D(\psi-1/2)),\quad
+ \psi=\{\ph-I\},\qquad M_D=\begin{pmatrix}1&-1\\D&1-D\end{pmatrix}.
+\]
+The limiting return is $S_{d_l} S_{d_s}$, with strengths
+$d_s=2qk$ and $d_l=2k$ for the short and long sides. Put
+\begin{equation}\label{trace}
+ B=M_{d_l} M_{d_s},\quad u=2-d_s,\quad z=2-d_l,\quad
+ t_B=\tr B=uz-2,\quad V=2-t_B .
+\end{equation}
+The entry $B_{12}$ is $-u$. Also $t_B+2=uz$, so to locate the
+transition we need only decide which of the two factors can
+change sign. In \eqref{k} multiply the integrand by $q$.
+The result increases with $q$, giving $qk(q)\le k(1)<1$.
+Thus $u>0$ throughout and $z$ vanishes precisely at $q_*$.
+In the elliptic interval $t_B<-1.4307$
+by the directed check in Section~\ref{checks}. At $q=q_*$,
+$B_{12}=-u\ne0$, so the double eigenvalue $-1$ is parabolic.
+We first treat $q>q_*$.
+
+\section{Which ellipses persist?}
+
+On a fixed word of floors the limiting map is affine. A periodic
+point modulo one in level has \emph{gain} $g$ if the lifted level
+increases by $g$ over a period. Subtract the gain and take a
+concentric ellipse in the invariant quadratic form, small enough
+that every intermediate image stays in its branch. Call the
+largest such open ellipse the island at that point. This choice
+is convenient even when the rotation is rational and the full
+itinerary cell is larger.
+
+\begin{lemma}\label{persistence}
+If $g>0$ and the period matrix is strictly elliptic, every compact
+part of the island escapes when translated sufficiently high.
+For $g=0$ the same assertion holds with bounded orbits if the
+period rotation has no resonance of orders 1 through 4.
+\end{lemma}
+\begin{proof}
+\emph{Positive gain.}
+In a strip at height $n$ subtract $n$ from the level before
+writing the word. The phase is unchanged. In the formula for the
+level change, $I_a=k+O(a^{-2})$ and $a^{-1}=k/n+O(n^{-2})$.
+Thus to first order Lemma~\ref{jet} simply changes the two
+strengths. Freeze them at
+\[
+ D_n=D(1-D/(4n)),\qquad D=d_s,d_l .
+\]
+For a fixed word the resulting affine period map, with its gain
+subtracted, differs from the true map in the translated charts
+by $O(n^{-2})$. Its centre and a determinant-one invariant
+quadratic form depend smoothly on the strengths near a strictly
+elliptic matrix. The next chart uses $n+g$. Since
+$D_{n+g}-D_n=O(n^{-2})$, changing the measuring ellipse costs
+another $O(n^{-2})$ in squared radius.
+
+Let $r_{\max}$ be the limiting radius at the first cut. Enclose
+the compact set in a disk of radius $r_0$ and choose
+$r_0<r_1<r_2<r_{\max}$. The limiting images of the closed
+$r_2$ disk have a common positive margin to all the cuts of this
+finite word. Hence for large $n$ a period starting within moving
+radius $r_1$ follows the word and ends inside the larger disk.
+In particular the estimate holds through the step of a putative
+first exit from $r_1$. Up to that exit the change in squared
+radius is at most
+\[
+ C\sum_{j\ge0}(n+jg)^{-2}=O(1/n).
+\]
+Including the initial squared radius gives an upper bound of
+$r_0^2+O(1/n)$, less than $r_1^2$ for large $n$. There can be no first
+exit, and the level after $j$ periods is $n+jg+O(1)$.
+Compare the acceleration statement of De Simoi and Dolgopyat
+\cite[Theorem 3(b)]{dd} and the elliptic estimates for a
+semicircle in Dolgopyat and Fayad \cite[\S3]{df}.
+
+\emph{Zero gain.}
+The same estimate would now have to be summed infinitely often
+at the same level. We shall find a closed invariant curve around
+the compact set. For this purpose it is convenient to have area
+preservation exactly.
+
+Let $(\ph_*,I_*)$ be a fixed representative of the limiting
+centre. Choose $a_0$ by $I(a_0)=n+I_*$, so that
+$a_0=(n+I_*)/k+O(n^{-1})$. Use $(\ph,J-J(a_0))$ and put
+$\eta=1/a_0$. After the integer parts of the shears are removed,
+the finite word extends smoothly to $\eta=0$ on every smaller
+closed disk. Its centre continues by the implicit function
+theorem since 1 is not an eigenvalue. Translate this point to
+zero and conjugate the derivative by a smoothly varying
+determinant-one matrix to a rotation.
+
+The first correction was affine and has now been absorbed into
+the centre and the derivative. Which terms can contribute degree
+three at order $\eta^2$? Expansion of $\arctanh(c/a)$ gives
+\[
+ c/t-J=-c^4/(45a^3)+O(a^{-5}).
+\]
+Thus the phase shear in $(\ph,J)$ is affine through order
+$\eta^2$. Also $J-a=-c^2/(3a)+O(a^{-3})$ is affine to this
+order on $a=a_0+O(1)$. Translations and the variation of the
+linear frame affect only lower degrees at this order.
+
+Write the continued rotation as $R_\omega$. In these coordinates
+the map, followed by $R_\omega^{-1}$, has the form
+\[
+ w\longmapsto w+\eta^2 V_2(w)+O(\eta^3).
+\]
+The polynomial $V_2$ has only quadratic and cubic terms. Taking
+the determinant gives $\operatorname{div} V_2=0$, so on the disk
+we can write $V_2=(-H_y,H_x)$ where $H_j$ in $H=H_3+H_4$ is homogeneous of degree $j$. The cubic kick in Lemma~\ref{jet} supplies the quartic
+\begin{equation}\label{quartic}
+ H_4(w)=\frac14\sum_j b_j(g_j w)^4,\qquad
+ b_j=\frac23s_j c^2 ,
+\end{equation}
+where $g_j$ is the row giving the $j$th linear exit phase in
+the initial rotation coordinates. Indeed a vertical shear is
+generated by the fourth power of the horizontal coordinate, and
+pullback by the preceding linear steps composes that coordinate
+with their product. The linear part of the kick itself leaves
+the horizontal coordinate fixed.
+
+On a circle of radius $r$, the linear form $g_j w$ is
+$r\|g_j\|\cos\theta$ after a shift of angle. The mean of
+$\cos^4\theta$ is $3/8$, and $H_3$ changes sign at the antipode.
+Consequently
+\[
+ \overline H(r)=\frac{3r^4}{32}\sum_j b_j\|g_j\|^4 .
+\]
+Every side contributes with the same sign.
+
+To remove the remaining angular dependence solve
+$K\circ R_\omega-K=H-\overline H$. For each nonconstant
+angular mode $m$ divide its coefficient by $e^{im\omega}-1$,
+where $\omega$ is the continued rotation angle. Only
+$1\le |m|\le4$ occur. Write $C_K$ for the time-$\eta^2$ map
+of $K$. Conjugating the return $F$ to $C_K^{-1}FC_K$ replaces
+$H$ at this order by $H+K-K\circ R_\omega=\overline H$.
+The remainder is uniformly $O(\eta^3)$ in $C^4$ on each fixed
+interior annulus. One may first take the Taylor coefficients
+at $\eta=0$, since changing the rotation by $O(\eta)$ affects
+only the remainder. These modes come from polynomials, so their
+solutions extend across the centre. In angle measured in turns
+and area $A=\pi r^2$, the angular increment due to the mean is
+$\eta^2\,\dd\overline H/\dd A$. Thus the map is
+\[
+ (\theta,A)\longmapsto
+ \left(\theta+\frac{\omega}{2\pi}
+       +\eta^2 A\,\frac{3}{16\pi^2}\sum_j b_j\|g_j\|^4,A\right)
+       +O(\eta^3).
+\]
+
+Choose a closed annulus between the compact set and the first
+cut, leaving room at both edges. For large $n$ the coordinate
+changes keep the set inside the inner boundary. The margin to
+the cuts gives an orientation-preserving embedding of the
+whole enclosing disk, fixing the continued centre. Every
+essential simple closed curve in the annulus must meet its
+image. Otherwise two disjoint curves enclosing the same point
+would be strictly nested, and the two enclosed disks would
+have equal area.
+
+The twist coefficient is positive. Apply Ortega's small twist
+theorem \cite[Appendix, Theorem 9]{ort} after rescaling the
+area interval to $[0,4]$. Its constant is uniform in the additive angle,
+the twist is bounded above and away from zero after division
+by $\eta^2$, and the divided error tends to zero in $C^4$.
+The resulting invariant Jordan curve encloses the centre.
+The disk it bounds maps onto itself, since its boundary maps
+onto itself and the centre stays inside. This traps the compact
+set. Each intermediate image lies on one of finitely many
+regular branches of the word and stays bounded as well.
+\end{proof}
+
+On all these sections the ordinary planar Jacobian is comparable
+to one at large $a$. The ellipse element is asymptotic to
+$a|\dd a\,\dd E_0|$, and the derivative of $E_0$ in phase has
+absolute value $2t|\sin E_0|$ with limiting ray transverse to
+the axis. Disjoint translates of any fixed interior disk thus
+give infinite planar area. Exhausting the open islands gives
+their area as a lower bound in the section, also for islands
+split across the level seam.
+
+\section{Short words}
+
+To find an escaping island at a given shape one can start with
+a short list of integers. Specify the integer
+$f=\lfloor\ph-I\rfloor$ before each sector. The return equation
+then becomes linear. Its solution need not have the prescribed
+floors. This last question accounts for the intervals in the
+table. Exponents mean repetition, so the first row prescribes
+four sectors, with floors $0,-1,-1,-1$. Use only the part of
+each interval with $q>q_*$.
+\[
+\begin{array}{ccccc}
+\toprule
+\text{Periods of }S_{d_l} S_{d_s} &g&\text{Word}& q & \text{Boxes}\\
+\midrule
+2&1&0\,(-1)^3&[0.3485674583,0.5394]&184\\
+4&1&0\,(-1)^7&[0.3485674583,0.9118]&1731\\
+3&2&(-1)^3(-2)^3&[0.8975,1]&1224\\
+\bottomrule
+\end{array}
+\]
+For a word of length $2j$ compose the maps with translation
+$(-f,-D(f+1/2))$ at floor $f$. If the total translation is $b$,
+solve $(1-B^j)w=b-(0,g)^{\mathsf T}$ and substitute into every
+exit phase. A phase strictly between zero and one verifies
+exactly the floor which was used to compute it. Cancel common
+factors before interval evaluation. This is useful close to the
+parabolic endpoint, where the determinant of $1-B^2$ tends to
+zero even though the phases in the first row have finite limits.
+The angle of $B$ is strictly between $3\pi/4$ and $\pi$, by
+\eqref{trace} and the certified upper bound on $t_B$.
+Thus $B^2,B^3,B^4$ are strictly elliptic. In particular the
+last two rows overlap and prove escape throughout the interval.
+
+For zero gain the centred exit phases $x,y$ of a fixed point
+satisfy $d_s x+d_l y=0$ and $2y-(2-d_s)x=m\in\Z$, by eliminating the
+level from the two floors. Thus
+\[
+ x=\frac{m}{d_s-2-2q},\qquad y=-qx .
+\]
+The inequality $d_s<2q$ makes the denominator in the formula
+for $x$ less than $-2$. Thus $m=0,\pm1$ all give $|x|,|y|<1/2$.
+The first floor recovers the level modulo one and the integer
+relation checks the second. Their matrix $B$ satisfies the
+nonresonance test.
+
+At the square the sectors agree, so count one corner at a time. The words $(0)$ and
+$(-1,0)$ give areas $0.72751817253\ldots$ and
+$0.10897118005\ldots$ including both positions of the second.
+The three positions of $(0,0,0)$ with gain one give
+$0.01575657804994257\ldots$. These projected interiors are
+disjoint since the floor lists differ even after a constant
+integer shift. For the square the twist in turns per unit
+$(\ph,I)$-area, multiplied by $n^2$, tends per corner to
+$D^2/(4\pi^2(4-D))$, $D=2k(1)$. This follows from
+\eqref{quartic} using the invariant form $Dx^2-Dxy+y^2$
+and scaling the level by $k(1)$.
+
+\subsection{The first two areas}
+
+The centred phases in the gain-one period-two row are, in order,
+\[
+ \frac{2}{uV}-\frac1u,\quad \frac1V,\quad
+ \frac{2}{uV},\quad \frac1V .
+\]
+The third has the larger absolute value of the two short-side
+phases since $2<V<4$. Write
+$m_s=1/2-2/(uV)$ and $m_l=1/2-1/V$.
+Its two ellipses together and the central zero-gain ellipse have
+areas
+\begin{equation}\label{areas}
+ E_2=\pi\sqrt{4-t_B^2}\min\{m_s^2/z,m_l^2/u\},\qquad
+ A_0=\frac{\pi}{8}\sqrt{Vz/u}.
+\end{equation}
+Indeed the invariant matrix
+$G=\left(\begin{smallmatrix}B_{21}&(B_{22}-B_{11})/2\\
+ (B_{22}-B_{11})/2&-B_{12}\end{smallmatrix}\right)$
+has determinant $(4-t_B^2)/4$ and is positive since $-B_{12}=u$.
+For the two phase rows $g=(1,-1)$ and $gM_{d_s}$, the values
+of $g\,\mathrm{adj}(G)g^{\mathsf T}$ are $z,u$, respectively.
+To see how these numbers enter, vary a point by $w$ with
+$w^{\mathsf T}Gw\le r^2$. The largest change of the phase $gw$
+is $r\sqrt{gG^{-1}g^{\mathsf T}}$, attained in the direction
+$G^{-1}g^{\mathsf T}$. Each margin $m$ therefore imposes
+$r^2\le m^2/(gG^{-1}g^{\mathsf T})$. Take the smaller bound
+and multiply by $\pi/\sqrt{\det G}$ per position. For the
+central point the two margins are $1/2$ and $u\ge z$, so the
+long-side constraint suffices. This is also the area test used
+at the square.
+
+On the period-two interval of the table, the second term wins up to $q=0.410425$.
+By $0.410426$ the first is smaller. Put $\delta=q-q_*$ and
+$K=\frac\pi8\sqrt{|k'(q_*)|/(1-q_*)}$. Expanding $z$ in
+\eqref{areas} gives
+\[
+ E_2\sim K\sqrt\delta,\qquad A_0\sim 2K\sqrt\delta .
+\]
+Both calculations keep the word fixed. There is no reason for
+the number of available words to stay fixed as $q$ approaches
+$q_*$. In fact this is where most of the area enters.
+
+\section{Counting the longer words}\label{long}
+
+The angle of the linear return is close to a half turn. Remove
+the change of sign at each step and what remains is a small
+rotation. I shall count disks for this rotation and put the signs
+back when calculating the gain.
+
+Write $t_B=-2\cos\eps$, $S=\sin(\eps/2)$, $C=\cos(\eps/2)$,
+so $uz=4S^2$. Put $\omega=e^{-i\eps/2}$, $R=\omega^2$,
+$c_1=i/(2S)$ and $\mu=2S/(uC)$. The following coordinate
+keeps track of the two cuts separately. With $x=\ph-1/2$,
+$y=I$, put
+\[
+ X=Cx+i\{(S-u/(2S))x+uy/(2S)\},\qquad
+ H(X)=\Re(i\mu\omega X).
+\]
+Then $\Re X/C=x$, $H(X)=x-y$ and $\det X=1/\mu$ as a real
+linear change. Use the parallelogram $|\Re X|<C/2$,
+$|H(X)|<1/2$ as representatives on the torus.
+In the original coordinates this means
+\[
+ 0<\ph<1,\qquad \ph-1<I<\ph .
+\]
+For each fixed $\ph$ the interval in $I$ has length one. It
+therefore represents every level modulo one exactly once, apart
+from the seam. This particular choice makes the first floor zero.
+Direct multiplication gives
+\[
+ X(Bw)=-R X(w),\quad X(0,1)=u c_1,\quad
+ X(1,d_l)=\omega+u c_1 .
+\]
+Write $P(X)=RX-m\omega$ with $m$ the nearest integer to
+$\Re(RX)/C$. The second floor is $-m$. Thus the actual image
+before level reduction is $-P(X)+m u c_1$. On the torus reduce
+$-P(X)$ by multiples of $u c_1$ to restore the $H$ window.
+When no further reduction is needed the integer gained is $m$.
+For instance, a point can pass the test on its real part and
+still have to move by $u c_1$ to get back into the parallelogram.
+Such a move changes the count. We shall keep only disks which
+pass both tests at every step.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.86,draw=accent]
+\draw[dashed] (-1.45,-2.25)--(-1.45,1.45) (1.45,-1.45)--(1.45,2.25);
+\filldraw[fill=tint,thick] (-1.45,-2.05)--(1.45,-1.15)--(1.45,2.05)--(-1.45,1.15)--cycle;
+\draw[->] (-2.6,0)--(3.35,0) node[right,black] {$\Re X$};
+\draw[->] (0,-2.45)--(0,2.45) node[above,black] {$\Im X$};
+\draw[<->] (2,-1.15)--(2,2.05) node[pos=.68,right,black] {$u|c_1|$};
+\draw[densely dotted] (1.45,-1.15)--(2,-1.15) (1.45,2.05)--(2,2.05);
+\draw[fill=white] (-.55,.72) circle (.38);
+\draw[fill=white] (.62,-.7) circle (.38);
+\node[above,rotate=17,black,inner sep=1.5pt] at (-1.42,1.58) {$H=-1/2$};
+\node[below,rotate=17,black,inner sep=1.5pt] at (1.40,-1.61) {$H=1/2$};
+\end{tikzpicture}
+\caption{The two phase tests in rotation coordinates, schematically.
+A disk can fit between the vertical lines and still cross a sloping
+edge. The nearer sloping edge is at distance $(1/2-|H|)/\mu$.}
+\end{figure}
+
+\subsection{A disk for each reduced fraction}
+
+For coprime $N,k_0$, $0\le k_0<N$, and $N\eps<\pi$, prescribe
+the successive integers
+\[
+ a_j=\lfloor(j+1)k_0/N\rfloor-\lfloor jk_0/N\rfloor .
+\]
+There is a unique periodic solution $Z_{j+1}=RZ_j-a_j\omega$
+since $R^N\ne1$. The largest common disk radius allowed by the
+vertical sides is
+\begin{equation}\label{radius}
+ r_N=\tfrac12 S\cot(N\eps/2).
+\end{equation}
+Here is the short form of the ordering argument
+\cite[Lemma 2]{disks}. For $N>1$ put $b=k_0^{-1}\bmod N$.
+In order of increasing $jk_0\bmod N$, the successive real
+increments are
+\[
+ \frac{S\cos((t-N/2)\eps)}{\sin(N\eps/2)},\qquad
+ t=-lb\bmod N,\quad 1\le l<N .
+\]
+Indeed the difference $a_{j+b}-a_j$ vanishes except at $-b-1$
+and $-b$, where it is $1,-1$. Summing the difference recurrence
+gives $Z_b-Z_0=S e^{i(N/2-b)\eps}/\sin(N\eps/2)$ and rotating
+gives the displayed increments. They are positive, palindromic
+and sum to $C-2r_N$. The mean is $c_1 k_0/N$ by summation.
+This puts the extremes at $\pm(C/2-r_N)$. For $N=1$ use the
+origin. There is still a second pair of edges to check.
+
+Translation by $j c_1$, $j\in\Z$, adds $j$ to every integer
+since $(R-1)c_1=\omega$. Use all signed heights
+$\xi=k_0/N+j$. The exact test for positive clearance of a full
+closed disk cycle at the other two edges is
+\begin{equation}\label{test}
+ \max_l |H(Z_l+jc_1)|+\mu r_N<1/2.
+\end{equation}
+Equality permits open disks. Distinct heights and positions give
+disjoint interiors in the plane, since a point determines every
+future integer and the word is primitive. Passing to the
+parallelogram identifies none of these interiors.
+
+It remains to count how many heights are lost at the sloping
+edges. The mean moves with the height. The distance of a point
+from the mean admits a bound independent of the denominator.
+
+Indeed, write $a_l-k_0/N=A_{l+1}-A_l$ with $A_l=-\{lk_0/N\}$.
+Iterating the centred equation for $N$ steps gives
+\[
+ (1-R^N)(Z_l-c_1 k_0/N)
+   =-\omega\sum_{i=0}^{N-1}R^{N-1-i}(A_{l+i+1}-A_{l+i}).
+\]
+One may add a constant to all the $A$'s. Set $A_l$ to zero this
+way. Both endpoint terms now vanish, and the remaining $A$'s
+have modulus at most one. Summation by parts bounds the
+displacement by $(N-1)|1-R|/|1-R^N|\le\pi/2$, using
+$\sin(N\eps/2)\ge N\eps/\pi$. We can thus use the following
+sufficient condition. Since
+$H(c_1\xi)=-\xi/u$ and
+$r_N\le1/(2N)$, it suffices to take
+\[
+ |\xi|<u/2-u\mu(1/2+\pi/2).
+\]
+This symmetric interval has length $u+O(\eps)$ near $q_*$.
+To see what negation does to this list, write $a_l(k_0)$ for
+the word at numerator $k_0$. For $N>1$ we have
+\[
+ a_{l+b}(N-k_0)=1-a_l(k_0).
+\]
+Indeed the new rank is $N-1-(lk_0\bmod N)$. Thus negating the
+cycle replaces $(k_0,j)$ by $(N-k_0,-j-1)$ with a cyclic shift.
+The new height is $-\xi$, also in the selection.
+
+At $N=1$ only the origin can qualify since $u<2$. This centre
+is fixed by $-P$ with gain zero and angle $\pi-\eps$. I leave
+its disk out of the count below. Its area $\pi\mu C^2/4$
+is $O(\eps)$.
+
+\subsection{The parity of the gain}
+
+If the integers for $P$ are $a_l+j$, those for $-P$ starting at
+the same disk are $(-1)^l(a_l+j)$. An even number of steps
+restores the sign and must be a multiple of $N$ to restore the
+position. An odd number takes us to the opposite height, which
+is distinct since $N>1$. Thus the return takes $N$ steps for
+even $N$ and $2N$ for odd $N$. The gain is the sum of
+these signed integers over a full return. This is the only
+place in the count where the sign of the linear rotation matters.
+
+For odd $N$ the second $N$ steps cancel the gain of the first.
+For even $N$ the numerator $k_0$ is odd. The $k_0$ ones occur
+at positions $\lceil l N/k_0\rceil-1$, $1\le l\le k_0$.
+Modulo one the numbers $lN/(2k_0)$ form a complete grid with
+$k_0$ points, since $\gcd(N/2,k_0)=1$. For example, $N=8$ and
+$k_0=3$ give ones at positions $2,5,7$. A grid point in
+$(0,1/2]$ gives an even position, and one in $(1/2,1]$ gives
+an odd position, representing zero by one. These counts differ
+by one. The constant $j$ cancels in the alternating sum. The
+opposite starting point reverses every sign. Hence the $2N$
+disks at the two heights give two cycles of gains $1$ and $-1$
+for even $N$, and one cycle of gain zero for odd $N$. Each disk
+has been counted once. It is the starting position that decides
+the sign of the gain. Moving one place along the $P$ word at
+the same height also reverses the alternating sum for even $N$.
+
+\begin{proof}[Proof of the elliptic part of Theorem~\ref{jump}]
+Let $\phi(N)$ be Euler's totient and $\nu(N)$ the number of
+distinct prime divisors. Inclusion and exclusion gives
+$(u+O(\eps))\phi(N)+O(2^{\nu(N)})$ admissible heights for
+each $N>1$. Each contributes $\pi\mu N r_N^2$, since the Jacobian
+of $X$ is $1/\mu$. By $r_N\le1/(2N)$ the total cost of the
+integer counting errors is at most a constant times
+\[
+ \eps\sum_{N<\pi/\eps}\frac{1}{N}\sum_{d\mid N}1
+ \le \eps\left(\sum_{d<\pi/\eps}\frac1d\right)^2 .
+\]
+Replacing the length of the height interval by $u$ costs
+$O(\eps)$, using $\phi(N)\le N$. Restoring the term $N=1$
+in the sum costs $O(\eps)$ as well. The total therefore has the
+same limit as
+\begin{equation}\label{totient}
+ \frac\pi2 S^2\tan(\eps/2)\sum_{N\eps<\pi}N\phi(N)\cot^2(N\eps/2).
+\end{equation}
+The mean of $\phi(N)/N$ is $6/\pi^2$ by M\"obius inversion.
+Restricted to odd indices, with even terms set to zero, it is
+$\frac12\prod_{p>2}(1-p^{-2})=4/\pi^2$, over odd primes.
+Partial summation against $x^2\cot^2(x/2)$ gives the limit
+\[
+ \frac{\pi}{16}\frac6{\pi^2}\int_0^\pi x^2\cot^2(x/2)\,\dd x
+ =3\log2-\frac{\pi^2}8 .
+\]
+Twice integrating by parts reduces the integral to
+$-8\int_0^\pi\log\sin(x/2)\,\dd x-\pi^3/3$.
+Cheung, Goetz and Quas obtained the same constant for the
+spatial density of points with specified rotational codes in a
+planar piecewise isometry at fixed irrational angle \cite[Theorem 19 in the authors'
+version]{cgq}.
+
+Half the even contribution escapes forward. Its period rotation
+is through $-N\eps$, strictly between $-\pi$ and zero. For
+odd $N>1$ the gain is zero and the rotation is through $-2N\eps$.
+Omit the at most five odd indices with $N\eps/\pi$ in
+$\{1/4,1/3,1/2,2/3,3/4\}$. Each costs $O(\eps)$ since
+$N\asymp1/\eps$. For each fixed parameter only finitely many
+islands remain.
+
+Shrink each disk a little and take its closure. By
+Lemma~\ref{persistence} all sufficiently high integer translates
+then have the specified behaviour. The required height can be
+chosen simultaneously for this finite list. To count in the
+strip $n<I<n+1$, cut a representative at $I=0$. Translate
+the lower piece by $n+1$ and the upper by $n$. Since
+$\ph-1<I<\ph$, the two pieces fit without overlap and exhaust
+the area of that representative. Let the radii increase to
+their original values before taking the parameter limit.
+
+The odd indices carry $4/6$ of the total. The even ones carry
+$2/6$, divided equally between the two signs of the gain.
+This gives $\mathcal L/6$ for escape and $2\mathcal L/3$ for
+bounded motion.
+\end{proof}
+
+\section{Numerator one}
+
+It is possible to see how much is lost by counting only a single
+numerator. Take the signed heights $\pm1/N$, $N\ge2$. Put
+$\alpha=N\eps/2$ and let $d_N$ be 1 for even $N$ and $C$
+for odd $N$. In the range $0<\alpha<\pi/2$ the centre passes
+the sloping cuts precisely when $\sin\alpha>\mu d_N$. The
+largest common radius in $X$ is then
+\[
+ \tfrac12\min\{S\cot\alpha,\,1/\mu-d_N\csc\alpha\}.
+\]
+Indeed there is just one nonzero integer, at the last place, so
+$Z_l=-R^l\omega/(1-R^N)$ for $0\le l<N$.
+Applying $H$ gives absolute values
+$\mu|\cos((N/2-1-l)\eps)|/(2\sin\alpha)$.
+The largest cosine in modulus is $d_N$. The real parts give
+the other margin by \eqref{radius}. For even $N$ the cycle of
+gain one contributes $N$ disks. For odd $N\ge3$ the zero-gain
+cycle of the limiting map contributes $2N$. To infer bounded
+motion in the billiard we must still omit the resonances of
+Section~\ref{long}. At each omitted index $N\asymp1/\eps$
+the area here is $O(\mu N r_N^2)=O(\eps^2)$, too small to
+affect either term of the expansion below.
+
+For even $N=2n\ge6$ and odd $N\ge5$ the endpoint of this
+construction is the unique $q_N$ with
+$t_B=-2\cos(\pi/N)$. Indeed the directed bounds give
+$t_B'>0$ through $0.6$ starting at $0.3485$, $t_B>-\sqrt3$
+from $0.47$ and $t_B>-2\cos(\pi/5)$ from $0.56$.
+For the even case $uV>4$ through $0.47$ starting at $0.3485$,
+so $\mu<\sin\eps$. For the odd case $u>2-2q>0.88>\pi/N$,
+so $\mu C\le\eps/u<N\eps/\pi\le\sin\alpha$.
+In particular
+\[
+ n^2(q_{2n}-q_*)\longrightarrow
+ \frac{\pi^2}{16(1-q_*)|k'(q_*)|}.
+\]
+
+For small $\eps$ the vertical cut determines every radius in
+this list. Indeed $1/\mu-\csc\eps$ tends to infinity since
+$u\to 2-2q_*>1$. Also $\alpha\ge\eps$ and $S\cot\alpha$
+stays bounded, so the comparison is uniform in $N$. Denote the
+two sums of areas by $E_1^+$ for even denominators and $A_1$
+for odd ones. Then
+\begin{align*}
+ E_1^+&=K\sqrt\delta\left(\tfrac12\log(1/\delta)-c_0+o(1)\right),\\
+ A_1&=2K\sqrt\delta\left(\tfrac12\log(1/\delta)-c_0-2+2\log2+o(1)\right),\\
+ c_0&=\tfrac12\log(4(1-q_*)|k'(q_*)|)-\gamma-1+\pi^2/8 ,
+\end{align*}
+where $\gamma$ is Euler's constant. These are limiting island
+areas. Put $x_N=N\eps/2$ and $m=\lfloor\pi/\eps\rfloor$.
+One copy of the $N$ disks contributes
+\[
+ \pi\mu N r_N^2
+ =\frac{\pi\mu S^2}{2\eps^2}\,\eps x_N\cot^2 x_N .
+\]
+The prefactor is $K\sqrt\delta(1+O(\delta))$, since
+$\eps^2=4(1-q_*)|k'(q_*)|\delta+O(\delta^2)$.
+Within either parity the mesh is $\eps$. A direct Riemann sum
+would miss the logarithm, since $x\cot^2x=1/x+O(x)$ at zero.
+Subtract $1/x$. The difference extends continuously to zero,
+and for either mesh its sum with weight $\eps$ tends to
+\[
+ \int_0^{\pi/2}(x\cot^2x-1/x)\,\dd x=1-\log(\pi/2)-\pi^2/8.
+\]
+The removed term has weight $\eps/x_N=2/N$. Thus the even
+and odd sums of these terms, respectively, are
+\[
+ H_{\lfloor m/2\rfloor},\qquad
+ 2\bigl(H_m-\tfrac12H_{\lfloor m/2\rfloor}-1\bigr).
+\]
+The subtraction of $1$ omits $N=1$. At equality the upper
+endpoint contributes zero before subtraction. Since
+$H_j=\log j+\gamma+o(1)$, the even sum is
+$\log(\pi/(2\eps))+\gamma+o(1)$. Adding back the integral
+cancels $\log(\pi/2)$, leaving
+$\log(1/\eps)+\gamma+1-\pi^2/8+o(1)$. Subtracting the even sum
+from the odd one gives $2\log2-2+o(1)$, and $A_1$ counts two copies
+for each odd denominator. This gives the claimed constants.
+Thus even the whole numerator-one list has vanishing area.
+
+\section{Other cyclic polygons}
+
+The twist calculation uses equal focal distances and allows
+unequal run widths.
+
+\begin{corollary}
+For a centrally symmetric cyclic polygon let $B$ be the product
+over a half turn of
+$\left(\begin{smallmatrix}1&-k_j\\s_j&1-s_j k_j\end{smallmatrix}\right)$.
+If $-2<\tr B<2$ and $\tr B\notin\{-1,0\}$, bounded orbits have
+positive lower area density in $0<\ph<1$, $a_{\min}<a<H$ as
+$H\to\infty$, with $a_{\min}$ fixed sufficiently large. The same
+conclusion holds for an equilateral triangle in two-step units.
+\end{corollary}
+\begin{proof}
+Use $J=n+y$. All the vertices have the same radius $c$, so
+the same action serves on every run. Since $c/t=J+O(a^{-3})$,
+the limiting excess on run $j$ is
+$\{\ph-k_jy+\delta_j\}$ with $\delta_j=-nk_j$ modulo one.
+At zero offsets $(\ph,y)=(1/2,0)$ is fixed and every phase
+is $1/2$.
+
+Hold the offsets fixed for a moment. The limiting fixed point
+varies continuously with them, since its matrix is always $B$.
+If its level is $y_*$, choose $J(a_0)=n+y_*$ in the proof of
+Lemma~\ref{persistence}. On a small closed neighbourhood of
+zero offsets we can use a common disk and enclosing annulus
+inside the branches, with $|y|<1/3$. The rotation denominators
+stay away from zero and the average in \eqref{quartic} has the
+same positive quartic coefficient throughout. Thus the height
+needed in that proof can be chosen uniformly.
+
+As $n$ varies, $(nk_j)_j$ is uniformly distributed on the
+closed subgroup it generates, by summing each character
+geometrically. A continuous bump at zero gives a positive
+lower frequency of good integers. The disks lie in disjoint
+strips in $a$ for large $n$, since $a=J+O(1/n)$, and their
+areas in $(\ph,a)$ are bounded below since $J_a\to1$.
+
+For the equilateral triangle use the single change in the
+proof of Lemma~\ref{jet}, in two-step units. At unit circumradius
+$s=\sqrt3$ and $c_0=c_1=c=\sqrt3/2$. Thus $\Delta=0$, the
+$1/a$ term vanishes, and the coefficient of $p^3/a^2$ in the
+radial jump is $8sc^2/3=2\sqrt3$. This is the value of $b_j$
+to use in \eqref{quartic}. The width is
+$ck_j/(2t)-1/2=k_jJ/2-1/2+O(a^{-3})$, so the shear introduces
+no further cubic term at this order.
+
+The normal runs from $-\pi/6$ to $\pi/6$ about the focal axis,
+giving $k_j=\log(3)/s$ at every side. Use $J=n+1/k_j+y$.
+The shift absorbs all three half units and leaves the common
+offset $-nk_j/2$ modulo one. The strength is
+$sk_j/2=\log(3)/2$, so the three-step trace is
+$(2-\log(3)/2)^3-3(2-\log(3)/2)$, between $-2$ and $-1$.
+The same positive average and strip argument apply.
+\end{proof}
+
+Suppose a centrally symmetric hexagon has equal $k_j$. If it is
+cyclic, the three central gaps must agree. Indeed each $k_j$
+is proportional to the sum of the two adjacent values of the
+strictly increasing function $\arctanh(\sin(\alpha/2))$ of a
+gap $\alpha$. Thus only the regular hexagon is cyclic.
+I also evaluated the twist at 23 choices of the two other
+vertex radii with the first radius fixed at one, solving for
+the angles to equalize the three $k_j$. In this calculation the
+first correction has a quadratic part $Q$. Removing it by
+$w\mapsto w+\eta\Psi(w)$ adds $D\Psi(Bw)Q(w)$ to the cubic
+before averaging. The computed twists were positive, from about
+$0.01329$ to $0.58944$ in scaled level coordinates. Two choices
+represent the same shape. This sample leaves the sign on the
+whole family open.
+
+\section{The return on a cylinder}\label{models}
+
+We now turn to $q<q_*$ and the triangles of Theorem~\ref{tri}.
+The return no longer preserves a positive quadratic form.
+To see what replaces it, write one sector of the limiting
+return, with level $y$, as
+\begin{equation}\label{sector}
+ p=\{\ph-b y+e_0\},\quad
+ (\ph,y)\longmapsto(p,y+d(p-1/2)),\qquad
+ M(b,d)=\begin{pmatrix}1&-b\\d&1-bd\end{pmatrix}.
+\end{equation}
+For the rectangle this is the same pair of maps as before,
+with $y=I$, $e_0=0$ and $(b,d)=(1,d_s),(1,d_l)$ in order.
+
+For the triangle take $y=a/2$ and $e_0=1/2$. Number the
+vertices $0,1,2$ in the order of Section~1. Mark the base
+entry just after 2 is replaced by 1. Writing the retained
+vertex first gives
+\[
+ (0,1)\longrightarrow(1,2)\longrightarrow(2,0)
+       \longrightarrow(0,1).
+\]
+Each arrow consists of an even number of ordinary chords and
+one change. The projection extrema exchange places in a half
+turn, but the newly inserted contact is again 1. Thus three
+changes return to the marked section. The pairs $(b,d)$ are
+\[
+ (\alpha,\ell),\quad(k_l,1),\quad(k_l,\ell),\qquad \ell=L/2 .
+\]
+Indeed $c/t=a+O(1/a)$ in the run width of Section~\ref{two},
+and the single change gives $d=s/2$. A primitive in the cone
+integral is $\arctanh(\sin\theta)/(2c)$ measured from the
+focal axis. On the base it gives $\log((1+L)/h)=\alpha$,
+and on either leg it gives
+$(\alpha+\log h)/L=k_l$.
+
+Now mark a period $T_0>0$ on the level axis. Choose it so
+that every $bT_0$ is integral. This is where the rationality
+assumption on the triangle enters. The phase of every exit
+is then unchanged by translating the starting level by $T_0$.
+There are two useful ways to record the same orbit. Keep the
+level to obtain the map $F$ on the cylinder $Y=\T\times\R$,
+$\T=\R/\Z$. Keep only the remainder of the level to obtain
+$G$ on the torus $X=\T\times(\R/T_0\Z)$. Each sector is a
+composition of two invertible shears preserving area. The real
+gain $\gamma=y\circ F-y$ is bounded, periodic and has mean
+zero, since every exit phase is uniform under normalized area.
+The true returns on bands translated by $nT_0$ converge for
+every fixed number of iterates off the limiting cuts and the
+edges of the phase charts. This follows from the expansions
+on each compact subbranch. Their invariant densities converge
+uniformly to a positive constant.
+
+We shall need one estimate even for points arbitrarily close
+to a cut. If a step replaces $P$ by $W$, then
+\[
+                  2|a'-a|\le |P-W|.
+\]
+Indeed let $U,V$ be the tangencies of the same auxiliary
+circle on $Px$ and $(Tx)W$. The power of $W$ is $4a'^2$
+and is at most $|W-U|^2$, since $W$ lies on the centre side
+of the tangent at $U$. Thus $2a'\le |W-P|+|P-U|=|W-P|+2a$.
+Use the power of $P$ at the other tangent for the reverse
+inequality.
+
+Ordinary chords cost nothing in this estimate. Summing the
+three side lengths gives $|\Delta y|\le(1+L)/2$ for a triangle
+return. The two folded sectors of a rectangle replace four
+vertices in all, giving $|\Delta a|\le2(1+q)$. For $a\ge2c$,
+\[
+ I_a=\frac{kc^2}{(a^2-c^2)t^2}\le\frac{4k}{3}
+\]
+since $t\ge c/a$. Hence $|\Delta I|\le8k(1+q)/3$ on every
+sufficiently high return.
+
+\subsection{Which cuts to keep}\label{cuts}
+
+Here is the criterion used for both tables. Mark the union
+$S_-$ of finitely many closed line segments on $X$ containing
+the projections of \emph{all} forward cuts of the lift. Let
+$\mathcal D$ be their directions. Mark the inverse cuts $S_+$
+by the one-sided images of these segments. A neighbouring
+branch may differ by an entire period in level, so that its
+cut is invisible on $X$. For example, two one-sided images
+whose heights differ by $T_0$ have the same height on the
+torus. On the cylinder the distance between them has stayed
+equal to $T_0$. This matters when two nearby points are to be
+followed along the same branch for all future time.
+
+\begin{theorem}\label{criterion}
+Suppose $F$ commutes with period translation, is invertible
+modulo null sets and preserves area. Suppose the marked pieces
+are affine with common linear part $B$, determinant one and
+real eigenvalues $\mu,\mu^{-1}$, $\Lambda=|\mu|>1$. Require
+bounded mean-zero real gain, inverse cuts as above and
+\begin{equation}\label{nr}
+ \det(Bd,d)\ne0,\qquad B^j d\not\parallel d'
+ \quad(d,d'\in\mathcal D,\ j\ge1).
+\end{equation}
+Then every positive power of $G$ is ergodic. The lift is
+conservative and ergodic. Almost every lifted orbit is
+unbounded in both level directions and returns infinitely
+often to every open band.
+\end{theorem}
+
+For example, take the torus map of a rectangle with $q=1/4$,
+which passes the direction test below, and put a separate copy
+in each level strip. Choose the image
+height in the very strip where the point started. This lift has
+mean-zero gain by integration on one strip. Every strip is
+invariant. The additional strip boundaries and their preimages
+violate the direction test. The torus alone cannot supply the
+list of cuts.
+
+The proof follows the crossing argument of Liverani and
+Wojtkowski \cite[\S3, especially Remark 3.6]{lw}. I include
+the counting and the passage to the infinite cylinder.
+
+\subsection{How many crossings are lost?}
+
+Use coordinates along the unit unstable and stable eigenvectors.
+A stable segment shortens by $\Lambda^{-1}$ at each step until
+a cut separates its points. To estimate how many such segments
+are separated, we shall count the pieces of a transverse
+unstable segment. The length of the latter grows by $\Lambda$
+per step. The useful bound is that cutting it into short pieces
+produces at most a constant times the total expansion over the
+whole iteration.
+
+There are constants $C,\delta>0$ such that after $j$ iterates
+of an unstable segment of length at most $\delta$, cutting at
+singularities and subdividing long images leaves at most
+$C\Lambda^j$ segments of length at most $\delta$.
+
+To prove this fix $n$ large enough that
+$M=1+n|\mathcal D|<\Lambda^n$. The first $n$ forward cuts
+are in directions $B^{-i}d$, $0\le i<n$. Subdivide the cut
+segments into short closed chords. In a flat chart any sufficiently
+small ball meets only chords through one common point, if it
+meets any. Otherwise take shrinking balls and pass to a fixed
+subcollection and a limit of centres on the compact torus.
+The test segment $W$ lies in one such ball and is cut only at
+actual intersections. Thus it produces at most
+$M$ pieces before length subdivision. Collinear segments
+through the common point give just one cut. This is a local
+bound for a fixed block of $n$ steps. We need it for many blocks.
+
+With $P_j$ pieces after $jn$ steps, each old piece gives at most
+$M$ images before subdivision. Subdividing a piece of length
+$L'$ costs at most $L'/\delta$ additional pieces. The sum of
+the lengths is known exactly because all derivatives agree.
+It follows that
+\[
+ P_{j+1}\le M P_j+\Lambda^{(j+1)n}|W|/\delta .
+\]
+Divide by $\Lambda^{(j+1)n}$. The ratio $M/\Lambda^n$ is less
+than one and $|W|/\delta\le1$, so the sum is bounded independently
+of $|W|$. Absorb the remaining fewer than $n$ steps into $C$.
+The same estimate holds backwards on stable segments and on
+the periodic lift.
+
+Take a square of side $\xi\le\delta$ in the eigenvector
+coordinates avoiding the first $N$ forward and backward cuts.
+Label each vertical stable crossing by its intersection with one
+horizontal unstable crossing. Suppose the vertical first meets
+a forward cut at time $j\ge N$. Until that time the whole
+vertical has followed one affine branch. Its image has length
+$\xi\Lambda^{-j}$, so its label must have reached the
+$\xi\Lambda^{-j}$ neighbourhood of $S_-$. Each short piece
+of the horizontal image meets this neighbourhood in length at
+most $C_1\xi\Lambda^{-j}$ by transversality. Back on the
+original horizontal, the length of the set of bad labels at
+this time is at most
+\[
+ \underbrace{C\Lambda^j}_{\text{pieces}}\,
+ \underbrace{C_1\xi\Lambda^{-j}}_{\text{length per piece}}\,
+ \underbrace{\Lambda^{-j}}_{\text{pullback}}
+ =CC_1\xi\Lambda^{-j}.
+\]
+Divide by $\xi$ and sum over $j\ge N$.
+At most a fraction
+$C'\Lambda^{-N}$ of the stable crossings are lost. The same
+bound applies to unstable crossings in reverse time.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[draw=accent,scale=.82]
+\fill[tint] (0,0) rectangle (2.7,2.7);
+\draw (0,0) rectangle (2.7,2.7);
+\draw[thick,->] (-.28,1.2)--(3,1.2) node[right,black] {$e_u$};
+\draw[thick] (1.05,0)--(1.05,2.7) node[above,black] {$e_s$};
+\draw[->] (4.1,1.35)--(5.5,1.35) node[midway,above,black] {$G^j$};
+\fill[tint] (6,.99) rectangle (11,1.47);
+\draw (6,.99) rectangle (11,1.47);
+\draw[thick] (6,1.2)--(11,1.2);
+\draw[thick] (8,.99)--(8,1.47);
+\draw (7.35,.3)--(8.65,2.4) node[above,black] {$S_-$};
+\draw[<->] (11.3,.99)--(11.3,1.47) node[midway,right,black] {$\xi\Lambda^{-j}$};
+\end{tikzpicture}
+\caption{One piece at the first cut. The cut must pass within a
+contracted crossing length of the horizontal segment. Earlier
+cuts of that segment enter through the piece count.}
+\end{figure}
+
+\subsection{From crossings to ergodicity}
+
+Choose $N$ so that at most one eighth of the crossings are
+lost in either direction. Let $\Sigma$ be the finite union of
+the first $N$ forward and backward cuts, or its periodic lift.
+Suppose a measurable function is almost everywhere constant on
+almost every surviving crossing of either kind. In any of the
+small squares just considered, Fubini on the product of the
+two sets of surviving coordinates gives one common value.
+It holds on almost every point of the surviving vertical lines,
+hence on at least seven eighths of the square. Nearby squares of
+the same size with overlap greater than half their area must
+have the same value. In a small open box away from $\Sigma$
+move centres along segments and then shrink sizes in a geometric
+sequence of ratio $9/10$. The same overlap argument and
+Lebesgue differentiation prove local constancy almost everywhere.
+
+For a continuous function on the torus, its forward and backward
+Birkhoff averages agree almost everywhere. On uncut stable
+crossings forward iterates approach each other, and on uncut
+unstable crossings backward iterates do. Thus the common average
+is locally constant off $\Sigma$ in the sense just proved.
+
+It remains to join the local conclusions across the finite
+cuts. Give an invariant set one label and its complement another.
+Suppose the label is constant almost everywhere on each open
+component off $\Sigma$. If both labels occur on components,
+there is a common open boundary segment between two differently labelled
+components. Indeed a path between the components in the
+connected surface may be perturbed to avoid vertices and cross
+the locally finite edges transversely. Call the segment direction
+$v$. Every edge of $\Sigma$ has direction $B^k d$ for some
+integer $k$ and some $d\in\mathcal D$. The determinant in
+\eqref{nr} excludes both eigenlines for $d$, hence also for $v$.
+
+Choose a subsegment away from forward cuts. The map is affine
+and invertible in a neighbourhood of each interior point.
+Invariance modulo null sets carries the two labels to opposite
+sides of the image. This forces the image segment into $\Sigma$.
+Otherwise a small disk in one component would contain positive
+area of both labels. The same argument works backwards away
+from inverse cuts.
+
+A segment could disappear in this argument if it ran along a
+cut. It is impossible to have both
+\[
+ B^jv\parallel d,\qquad B^{-l}v\parallel Bd'
+ \quad(j,l\ge0,\ d,d'\in\mathcal D)
+\]
+since then $B^{j+l+1}d'$ would be parallel to $d$. Choose
+the time direction in which no such alignment occurs. At each
+finite stage the cuts in that direction can remove only finitely
+many points from a compact subsegment. Thus for every $m$ some
+subsegment propagates for $m$ steps, staying in $\Sigma$. We
+do not need the same subsegment for all $m$. In eigenvector
+coordinates the slope is multiplied by $\Lambda^{\pm2}$ at
+each step. It is finite and nonzero, so infinitely many
+directions would be required in $\Sigma$. This contradiction
+proves the assertion.
+
+Apply this to rational sublevel sets of the averages. Continuous
+functions determine finite measures, so $G$ is ergodic. For
+$G^m$ use $B^m$ and directions $B^{-i}d$, $0\le i<m$.
+A forbidden relation would have exponent $mj-i+i'\ge1$ in
+\eqref{nr}, proving the assertion for every power.
+
+Write the lift as an integer extension using the strip index.
+In coordinates $y=iT_0+r$ with $0\le r<T_0$, let $a(x)$ be
+the change of $i$ over one return at the torus point $x$. Then
+\[
+ \gamma(x)=T_0 a(x)+r(Gx)-r(x).
+\]
+The last two terms have equal integrals with opposite signs.
+Thus $a$ is an integrable integer cocycle of mean zero.
+Atkinson's recurrence theorem \cite[p.~487]{atk} applied on the ergodic probability base
+gives conservativity of the extension. In particular, integer
+sums arbitrarily close to zero are zero. Equivalently one can
+apply recurrence to the induced cocycle on each positive-measure
+subset of a strip, whose integral is zero by the return tower.
+
+Conservativity gives returns. We still have to exclude two
+disjoint invariant sets on the cylinder. An ordinary time
+average of a function of bounded support is of little help
+here. Its value can be zero on both sets. We compare two sums
+over the same length of orbit instead.
+
+Take a compactly supported
+Lipschitz function $f$ and a strictly positive integrable
+Lipschitz function $g$, for instance $e^{-|y|}$. On a bounded
+strip $D$ of finite measure induce on returns to $D$.
+If $\tau_D$ is the first return time, put
+\[
+ f_D(x)=\sum_{j=0}^{\tau_D(x)-1}f(F^jx)
+\]
+and define $g_D$ in the same way. Both are integrable since the
+return tower has disjoint levels. Birkhoff's theorem on $D$
+gives limits for the two sums divided by the number of complete
+excursions. The limit for $g_D$ is positive almost everywhere,
+since $g_D>0$. Taking the quotient gives the forward ratio
+limit along the return times. The unfinished excursion is negligible. Its absolute
+sum divided by the return count tends to zero by integrability
+and the first Borel--Cantelli lemma. Backward excursions use the
+same sums shifted by one return, up to the choice of endpoint.
+Hence the two ratio limits agree. Exhaust $Y$ by such strips.
+
+Along an uncut stable crossing the two forward sums of each
+function differ by a bounded amount, by the geometric contraction.
+The denominator diverges. The backward assertion holds on
+unstable crossings. The periodic lift of $\Sigma$ is locally
+finite and has the same finite set of directions. Thus the local
+and boundary arguments make the ratio a constant $c_f$.
+On $D$ the two induced averages therefore differ by the
+factor $c_f$. Integrate this identity over $E\cap D$ for any
+invariant set $E$. The induced map preserves this set, so the
+integrals of the averages are those of $f_D$ and $g_D$.
+Unfolding the tower gives
+$\int_{E\cap\mathrm{sat}(D)} f=c_f\int_{E\cap\mathrm{sat}(D)}g$,
+where $\mathrm{sat}(D)$ is the union of the iterates of $D$.
+Exhaustion gives $\int_E f=c_f\int_Eg$. Taking $E=Y$ first,
+then substituting back, gives
+\[
+ c_f=\frac{\int_Y f}{\int_Y g},\qquad
+ \int_E f=\frac{\int_E g}{\int_Y g}\int_Y f.
+\]
+This holds for every compactly supported Lipschitz $f$. Hence
+the indicator of $E$ is constant almost everywhere, as required.
+
+Apply recurrence and
+ergodicity to a countable basis of open level bands. Their
+visit frequencies are zero for bounded bands, since a
+nonzero time average of an integrable indicator would be a
+positive invariant constant on an infinite space, contrary
+to Fatou's lemma and the pointwise ergodic theorem.
+This proves Theorem~\ref{criterion}.
+
+In fact the theorem applies also to $F^m$ for each positive
+integer $m$. Use the cuts and directions above for $G^m$,
+retaining the jumps of the lift. The new gain
+$\sum_{i=0}^{m-1}\gamma\circ G^i$ is bounded and has mean zero.
+Thus every such power of the lift is conservative and ergodic.
+
+\subsection{The variance of the level}
+
+\begin{corollary}\label{variance}
+Assume the hypotheses of Theorem~\ref{criterion} and normalize
+area on $X$ to one. Then the limit
+\[
+ \lim_{n\to\infty}\frac1n
+ \int_X\left(\sum_{j=0}^{n-1}\gamma\circ G^j\right)^2
+\]
+exists and is strictly positive.
+\end{corollary}
+\begin{proof}
+Rescale $y$ to $y/T_0$ to work on the unit torus. This linear
+conjugacy preserves incidences and transversality. Use Chernov's
+criterion \cite{ch,add} as stated by De Simoi and Dolgopyat
+\cite[Proposition 4.1 in the preprint, Proposition 3.1 in print]{dd}.
+The actual discontinuities of $G$ and $G^{-1}$ lie in the
+respective marked cuts. A jump invisible on the torus can be
+discarded here, though it still matters for the gain.
+
+By \eqref{nr} the cuts at distinct times have different directions
+and meet in only finitely many points. They are transverse to
+both eigenlines. Through any point the first $n$ cuts in both
+directions have at most $2n|\mathcal D|$ supporting lines, with
+at most two germs per line. Thus the local count is bounded by
+$4n|\mathcal D|$, even with the extra cuts. In particular it
+satisfies the linear bound in the cited proposition and grows
+as $o(\Lambda^n)$. The intersection and transversality tests
+above give the other two hypotheses. The proposition gives
+mixing and exponential decay of correlations for H\"older
+functions. A cyclic decomposition into $m>1$ sets of positive
+measure would also contradict ergodicity of $G^m$.
+
+The gain itself may jump across a marked line. We need a decay
+estimate that survives approximation by continuous functions.
+
+For Lipschitz functions one may take a common rate. Indeed, write
+$C_n(f,g)$ for the centred correlation. The closed sets
+\[
+ \{(f,g): |C_n(f,g)|\le j(1-1/j)^n\ \text{for all }n\ge1\},
+ \qquad j=2,3,\ldots,
+\]
+cover the product of the two Lipschitz spaces. By Baire's theorem
+one contains a product of balls. Taking differences in each
+variable and rescaling gives
+$|C_n(f,g)|\le C\theta^n\|f\|_{\rm Lip}\|g\|_{\rm Lip}$
+with $\theta<1$.
+
+Convolve the bounded, piecewise affine gain on the torus with
+a smooth probability kernel of radius $\xi$. This preserves
+its zero mean and bounds the Lipschitz norm by $O(\xi^{-1})$.
+The $L^1$ error is $O(\xi)$ since the $\xi$-neighbourhood of
+the marked cuts has area $O(\xi)$ and away from it the error
+is uniformly $O(\xi)$. Both functions are uniformly bounded.
+Hence $C_n=C_n(\gamma,\gamma)=O(\xi+\theta^n\xi^{-2})$.
+Taking $\xi=\theta^{n/3}$ gives exponential decay. Expanding
+the square gives the limit $C_0+2\sum_{j\ge1}C_j$.
+
+Suppose the limit vanished. Write $U f=f\circ G$ and
+$S_n=\sum_{j=0}^{n-1}U^j\gamma$. Subtracting $n$ times the
+zero limit from the expansion of $\|S_n\|_2^2$ gives
+\[
+ \|S_n\|_2^2=-2\sum_{j=1}^{n-1}jC_j-2n\sum_{j\ge n}C_j .
+\]
+The right side is bounded by $2\sum j|C_j|$. The Ces\`aro
+averages of $S_n$ therefore have a weakly converging subsequence
+in $L^2$. Call its limit $f$. Since $(1-U)S_n=\gamma-U^n\gamma$
+and the averages of $U^n\gamma$ tend to zero by the mean ergodic
+theorem, we obtain $\gamma=f-Uf$. Then $y+f$ pulled up from these coordinates is invariant
+on $Y$. Its bands of width $T_0$ have finite positive area by
+summing over the strip index. This contradicts ergodicity.
+\end{proof}
+
+\section{The direction test}
+
+Each marked floor in \eqref{sector} has direction $(b,1)$
+pulled back by the preceding matrices. Include every such
+line even if the jump in the last coordinate is integral in
+period units. These suffice since a shear sees the first
+coordinate modulo one. The inverse partition has edges which
+are branch images of the forward edges.
+
+For two directions $d_i,d_j$ put $D=\det(d_i,d_j)$,
+$H_0=\det(Bd_i,d_j)$ and
+\begin{equation}\label{ratio}
+ \rho_{ij}=\frac{H_0-\mu D}{H_0-D/\mu}.
+\end{equation}
+In the unstable and stable basis write $d_i=(x_i,y_i)$.
+The common determinant of the basis cancels in the quotient.
+The numerator retains only the term in $x_j y_i$ and the
+denominator only the term in $y_j x_i$, with the same factor.
+Thus $\rho_{ij}=(x_j/y_j)/(x_i/y_i)$, provided neither
+component vanishes. In particular $\rho_{02}=\rho_{01}\rho_{12}$.
+Each application of $B$ multiplies $x/y$ by $\mu^2$. We have
+reduced the infinitely many possible returns of directions
+to the question whether any $\rho_{ij}$ equals $\mu^{2m}$
+for some positive integer $m$.
+
+\subsection{Rectangles}
+
+With $P=M(1,d_s)$ and $B=M(1,d_l)P$, equation~\eqref{trace} gives $\tr B<-2$ for $q<q_*$.
+Take $d_0=(1,1)^{\mathsf T}$ and $d_1=P^{-1}d_0$. Direct
+multiplication gives
+\[
+ \det(Bd_0,d_0)=d_l-2,\qquad \det(Bd_1,d_1)=d_s-2,\qquad
+ \mu\rho_{01}=1 .
+\]
+For the last identity substitute $\mu^2=(\tr B)\mu-1$ in
+\eqref{ratio}. Neither $\rho_{01}$ nor its reciprocal can be
+a positive even power of $\mu$. This proves the cylinder
+assertions for rectangles.
+
+The map still has a gain-one saddle. On the floors $(0,-1)$
+the centred exit phases are $(2-d_l)/V$ and $2/V$ by solving
+the affine equations, with $V=2-\tr B$ as before. The second
+reaches $1/2$ at $q_*$. The first has modulus below $1/2$
+since $d_s(d_l-2)<4$. Indeed $k\le(1+\log(3/q))/2$ by \eqref{k},
+and $q(1+\log(3/q))^2/4$ increases up to $0.35$, where it is
+below 1. A translating orbit in the limit by itself says
+little about the area of escape.
+
+\subsection{Isosceles triangles}\label{heights}
+
+Abbreviate $k=k_l$, $\lambda=\ell k=\log(1+L)/2$, and put
+\[
+ P=M(\alpha,\ell),\quad Q=M(k,1),\quad B=M(k,\ell)QP.
+\]
+Use $d_0=(\alpha,1)^{\mathsf T}$, $d_1=P^{-1}(k,1)^{\mathsf T}$
+and $d_2=(QP)^{-1}(k,1)^{\mathsf T}$. Set
+\begin{align*}
+ A&=(2-k)(2-\ell \alpha)-\alpha,& U&=\alpha(1-\lambda)+2k,\\
+ W&=2\ell+1-\lambda,& N&=1-2\lambda-k(1-\lambda).
+\end{align*}
+The two factorizations
+\[
+ \tr B+2=(1-\lambda)A,\qquad \tr B-2=-UW
+\]
+give the full trace classification. Indeed $W>0$ and $U>0$.
+For $\lambda>1$ use $L>6$ and
+$U=\alpha+k(2-\ell \alpha)>0$. Each of $k,\alpha,\ell \alpha$ decreases strictly.
+Thus $A<0$ when $2-\ell \alpha\le0$ and increases strictly thereafter
+to 3 since $\ell \alpha\to1/2$. Its unique root occurs at $h_1$, with $L<1.1$.
+The root $\lambda=1$ gives $h_2$. Exactly the intermediate
+range is elliptic.
+
+The determinants $\det(Bd_i,d_i)$ for $i=0,1,2$ are
+$-E,(\lambda-1)U,-E$ with $E=\alpha N+k(2-k)$. At $h_1$ the second
+is nonzero, and at $h_2$ the first is nonzero by the tall triangle
+bound below. Both endpoints are parabolic. In the hyperbolic ranges put $\tau=-\tr B$, $\Delta=\sqrt{\tau^2-4}$, so
+$\mu=-(\tau+\Delta)/2$. Direct substitution gives
+$\rho_{01}=\rho_{12}=\rho$ and
+\[
+ \frac{1+\Delta T}{1-\Delta T}=
+ \begin{cases}\rho&\lambda<1,\\-1/\rho&\lambda>1,\end{cases}
+ \qquad
+ T=\begin{cases}
+ k/((2-k)(1-\lambda)U)&\lambda<1,\\
+ (2-k)/(kWA)&\lambda>1 .
+ \end{cases}
+\]
+For example divide $D$ by $2H_0+\tau D$ in \eqref{ratio}
+to get the first $T$. Replacing it by $-1/(\Delta^2T)$
+gives the second. It suffices that
+\begin{equation}\label{gap}
+ \frac1{\tau+2}<T<\frac1\tau .
+\end{equation}
+To see the reason for these particular endpoints write
+$M_0=|\mu|>1$. Then $\tau=M_0+M_0^{-1}$ and
+$\Delta=M_0-M_0^{-1}$. The increasing function
+$(1+\Delta T)/(1-\Delta T)$ takes the values $M_0$ and
+$M_0^2$ at the two endpoints of \eqref{gap}. In the open gap
+its square lies strictly between $M_0^2$ and $M_0^4$.
+The moduli to check are $1,|\rho|,|\rho|^2$ and their
+reciprocals. None is a positive even power of $\mu$.
+
+For tall triangles the two positive gaps in \eqref{gap} are,
+in order,
+\[
+ \frac{2\alpha}{kWUA},\qquad \frac{2(A+k-2)}{kWA\tau}.
+\]
+For $h\ge h_2$, $\alpha<1/h<0.16$, $k<0.32$ and $\ell \alpha<0.51$. Thus
+$A+k-2=(2-k)(1-\ell \alpha)-\alpha>0$ and
+$E=\alpha(1-k)+k(2-k)(1-\ell \alpha)>0$.
+
+For flat triangles put
+\[
+ M=\alpha(1-\lambda)(-N)-k(3-4\lambda-2k(1-\lambda)).
+\]
+Now the gaps are
+\[
+ \frac{-2N}{(2-k)(1-\lambda)WU},\qquad
+ \frac{-2M}{(2-k)(1-\lambda)U\tau}.
+\]
+On $1\le L\le1.1$ directed arithmetic gives $N<-0.146$ and
+\[
+ \alpha_c(L)=\frac{k(3-4\lambda-2k(1-\lambda))}
+                 {(1-\lambda)(-N)}>3.23.
+\]
+Here $M<0$ means $\alpha<\alpha_c(L)$, which also implies $E>0$ since
+$\alpha_c(L)<k(2-k)/(-N)$ by $N<0$. For $\alpha\ge3.2$ write
+$L=\coth \alpha<1.0035$. The derivative of $\alpha_c(\coth \alpha)$ has
+modulus below $0.072$ there. Thus $\alpha-\alpha_c(\coth\alpha)$
+is strictly increasing for $\alpha\ge3.2$. It starts negative
+and tends to infinity, since $\alpha_c$ remains bounded as
+$L\to1$. Its unique zero defines $h_c=1/\sinh\alpha$.
+Increasing $h$ decreases $\alpha$. For $h_c<h<h_1$ we therefore
+have $M<0$, using also $\alpha_c>3.23$ when $\alpha<3.2$.
+This proves \eqref{gap} throughout the stated flat interval.
+
+\subsection{The very flat end}\label{flat}
+
+Beyond that crossing the exact test remains available. Discard
+$E=0$ and, conservatively, all integer values of
+$\log|\rho|/\log|\mu|$. The other heights with rational
+$\alpha/k$ still satisfy Theorem~\ref{criterion}. There is exactly
+one alignment $E=0$, at $h=0.00405306158510\ldots$.
+Indeed on $1\le L\le1.0035$ both $N$ and $k(2-k)$ have
+derivative of modulus less than one in $L$. Hence
+\[
+ \frac{\dd E}{\dd \alpha}<-0.146+(\alpha+1)(L^2-1)<0
+ \qquad(\alpha\ge3.2).
+\]
+The last positive term decreases and is below $0.03$ at $3.2$.
+The endpoint signs at $3.2$ and 100 differ.
+
+At $\alpha\ge100$ use $0\le1/\alpha\le0.01$ and
+$1<L<1+10^{-80}$. Evaluating $\tau/\alpha$,
+$\Delta/\alpha=\sqrt{(\tau/\alpha)^2-4/\alpha^2}$ and $\alpha T$ first gives
+$1<|\rho|<10$ and $|\mu|>50$. On the remaining compact range
+the logarithm quotient is real analytic on each side of the
+alignment. It diverges in modulus there since $d_1$ remains
+transverse while $d_0$ becomes an eigenvector.
+Thus the discarded heights are locally finite away from the
+alignment. This is an exclusion in a sufficient test.
+
+\section{Returning to the billiard}
+
+\begin{proof}[Proof of the remaining part of Theorem~\ref{jump} and of Theorem~\ref{tri}]
+I adapt the finite-time comparison of De Simoi and Dolgopyat
+\cite[Lemma 6.1 in the preprint, Lemma 5.1 in print]{dd}.
+The cylinder theorem concerns a limiting map. Convergence for
+any fixed number of returns gives no comparison of two infinite
+orbits. Instead we shall construct a set of finite invariant
+area which every escaping orbit must visit infinitely often.
+
+Take a closed band wider than the bound in Section~\ref{models}
+on the absolute level jump. For each integer $j\ge1$ choose an open
+rectangle inside this same band of area less than $2^{-j}$.
+Almost every point of the band hits the rectangle under the
+limiting map by Theorem~\ref{criterion}. The sets missing it
+for the first $n$ iterates decrease to a null set. Choose a
+finite $n_j$ for which the missed area is less than $2^{-j}$.
+
+Now translate both band and rectangle by a multiple of $T_0$.
+Keep $j$ and $n_j$ fixed while increasing this multiple. Discard
+the null set meeting a cut or chart edge in the first $n_j$
+limiting iterates. In the original band coordinates the true
+orbit then converges at each of these finitely many times.
+A hit in the open rectangle
+persists under sufficiently small perturbations. Thus the upper
+limit of the missed areas for the true map is at most the
+limiting missed area, by bounded convergence applied to the
+points which hit. We can arrange that the true missed area is
+at most $2^{1-j}$ and that every intermediate iterate stays
+in the high regime. Make the choices successively so that the
+translated bands are disjoint and tend to infinity.
+
+The targets and missed sets in band $j$ have coordinate area
+at most $3\cdot2^{-j}$. The invariant density tends uniformly
+to a positive constant by Section~\ref{models}. Their union
+$D$ therefore has finite invariant area. Every escaping orbit
+of the section crosses all sufficiently high bands, since a single jump cannot
+clear one. At that crossing it either belongs to the missed set
+or will visit the target within $n_j$ returns. Either way it
+visits $D$ in that band. The visits occur in infinitely many
+different bands.
+
+Restrict to escaping points of $D$ whose future section returns
+are defined and stay in the high regime. We are now using only
+the true billiard. Away from its singularity curves the section
+return is injective.
+Reversing the billiard recovers the preceding marked passage
+uniquely. If two first returns to $D$ agree at times $k<l$,
+undoing $k$ steps puts the second orbit in $D$ at time $l-k$,
+a contradiction. Equal return times give the same starting
+point. Splitting by return time now gives area preservation
+onto the image. That image lies in the same finite-measure
+subset, hence fills it modulo null sets. Apply Poincar\'e
+recurrence to its intersection with each individual band.
+Almost every point would come back infinitely often to the
+bounded band where it started. No escaping point does so.
+Taking the countable union proves that the subset is null.
+
+It remains to see that an escaping physical orbit keeps
+reaching our section. Write $\gamma_x=\angle PxQ$.
+Successive supports turn clockwise by $\gamma_x$ modulo $\pi$.
+At large $a$ their directions differ by $O(1/a)$ modulo $\pi$,
+by the bounded diameter of the table. Thus the distance
+$d_P$ from $P$ to $xQ$ differs by $O(1/a)$ from the width
+perpendicular to $xQ$. The minimum width is positive. Since
+$\sin\gamma_x=d_P/|x-P|$, the advance is bounded above and
+below by positive multiples of $1/a$.
+
+On a permanently high tail, the single-step estimate gives
+$a_m\le a_0+Cm$. Hence the advances have divergent sum.
+Compare a support with the one two steps later. They face the
+same way up to a small turn, and the contact changes when
+the intervening directions pass a side. At large height two
+advances together are smaller than the separation of distinct
+side directions modulo $\pi$. We therefore meet the sides
+in order, with the two consecutive changes of
+Lemma~\ref{jet} at a parallel pair. Every escaping orbit off
+the cuts reaches the marked section infinitely often.
+
+Pull the null subset back by countably many regular branches.
+The smooth positive area density there is equivalent to
+planar area. Ties lie on side lines or pull back from them
+on the specified branches. These curves and their countably
+many regular preimages have planar area zero. In particular
+every sufficiently high rectangular strip has zero escaping
+area, giving $E(q)=0$.
+\end{proof}
+
+For fixed $M$ the proportion of a high period strip staying
+within $M$ levels of its starting height for all future returns
+also tends to zero. For any fixed number of returns use the
+limiting test with width $M+1$, then let the number tend to
+infinity. This leaves open the measure of all bounded physical
+orbits. Corollary~\ref{variance} concerns the limiting map.
+
+\section{Reproduction}\label{checks}
+
+Run \texttt{python -B verify.py} in the ancillary directory with
+python-flint, SymPy, mpmath and NumPy. The program expands
+the two changes of support, checks the equilateral cubic term
+and the coordinate matrices, and tests the two harmonic sums
+at the first 1024 cutoffs.
+For each short word it solves the affine equations symbolically
+and bisects the parameter interval at rational points until
+every phase enclosure lies strictly between 0 and 1.
+It checks the trace and ladder bounds on 6515 intervals of
+width $10^{-4}$, the minimum in \eqref{areas} by subdivision
+and the square areas by directed arithmetic.
+
+The direction tests use polynomial identities and reduction
+by the characteristic polynomial. The flat bounds use 1000
+closed cells of length $10^{-4}$ starting at $L=1$, with
+derivative tests on the first 35. Signs at the printed lower
+decimals and one unit in their last place above them enclose
+the roots. The decimal root searches and the sample of 23
+hexagon parameters are numerical checks.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{ec} L. Edwards-Costa, Outer length billiards on polygons, \arxiv{2510.11869v1} (2025).
+\bibitem{escape} D. Duncan, Escaping orbits in polygonal outer length billiards, companion manuscript (2026). \doi{10.5281/zenodo.25363334}.
+\bibitem{aet} P. Albers, L. Edwards-Costa and S. Tabachnikov, Outer length billiards on a large scale, \emph{Nonlinearity} \textbf{39} (2026), 125001. \doi{10.1088/1361-6544/aec34e}. Numbering as in \arxiv{2510.08370v1}.
+\bibitem{bt} M. Bialy and S. Tabachnikov, Remarks on the outer length billiards, \arxiv{2603.05998v1} (2026).
+\bibitem{dd} J. De Simoi and D. Dolgopyat, Dynamics of some piecewise smooth Fermi--Ulam models, \emph{Chaos} \textbf{22} (2012), 026124. \doi{10.1063/1.3695379}. Numbering as in \arxiv{1112.2400v1}.
+\bibitem{df} D. Dolgopyat and B. Fayad, Unbounded orbits for semicircular outer billiard, \emph{Ann. Henri Poincar\'e} \textbf{10} (2009), 357--375. \doi{10.1007/s00023-009-0409-9}.
+\bibitem{ort} R. Ortega, Invariant curves of mappings with averaged small twist, \emph{Adv. Nonlinear Stud.} \textbf{1} (2001), 14--39. \doi{10.1515/ans-2001-0102}.
+\bibitem{disks} D. Duncan, Periodic disks in the elliptic sawtooth map, companion manuscript (2026). \doi{10.5281/zenodo.25363353}.
+\bibitem{cgq} Y. Cheung, A. Goetz and A. Quas, Piecewise isometries, uniform distribution and $3\log 2-\pi^2/8$, \emph{Ergodic Theory Dynam. Systems} \textbf{32} (2012), 1862--1888. \doi{10.1017/S0143385711000812}. \href{https://web.uvic.ca/~aquas/papers/paper38.pdf}{Authors' version}.
+\bibitem{lw} C. Liverani and M. P. Wojtkowski, Ergodicity in Hamiltonian systems, \emph{Dynamics Reported} (N.S.) \textbf{4} (1995), 130--202. \doi{10.1007/978-3-642-61215-2\_3}. Numbering as in \arxiv{math/9210229v1}.
+\bibitem{atk} G. Atkinson, Recurrence of co-cycles and random walks, \emph{J. London Math. Soc.} (2) \textbf{13} (1976), 486--488. \doi{10.1112/jlms/s2-13.3.486}.
+\bibitem{ch} N. I. Chernov, Ergodic and statistical properties of piecewise linear hyperbolic automorphisms of the 2-torus, \emph{J. Statist. Phys.} \textbf{69} (1992), 111--134. \doi{10.1007/BF01053785}.
+\bibitem{add} N. I. Chernov, Ergodic and statistical properties of piecewise linear hyperbolic automorphisms of the 2-torus (addendum), \emph{J. Statist. Phys.} \textbf{71} (1993), 341--347. \doi{10.1007/BF01048104}.
+\end{thebibliography}
+\end{document}
